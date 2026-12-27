@@ -1,92 +1,91 @@
+**Languages: [English](README.md) | [Русский](README.ru.md)**
+
 # MP3 Title Sorter
 
-Небольшая утилита с графическим интерфейсом для Windows 10/11, которая приводит в порядок заголовки MP3-аудиокниг и имена файлов. Помогает, когда плеер (например, VLC на iPhone) сортирует главы по тегу заголовка, а теги не совпадают с именами файлов и идут в неправильном порядке.
+A small GUI utility for Windows 10/11 that puts MP3 audiobook title tags and file names in order. It helps when a player (for example, VLC on iPhone) sorts chapters by the title tag, while the tags do not match the file names and end up in the wrong order.
 
-![Режим «записать в заголовок MP3»](docs/screenshot-title.png)
+![Write to MP3 title mode](docs/screenshot-title.png)
 
-## Возможности
+## Features
 
-- **Два направления работы**
-  - **записать в заголовок MP3** — изменить ID3-заголовок (`TIT2`) по имени файла или порядковому номеру;
-  - **переименовать файлы по заголовку** — изменить имя MP3-файла по заголовку из тега или порядковому номеру.
-- **Что брать за основу:** имя файла / заголовок из тега или порядковый номер (`01`, `02`, … с настройкой начального номера и числа знаков).
-- **Дописывать или заменять:** можно добавить префикс в начало старого значения через настраиваемый разделитель либо полностью заменить заголовок или имя файла.
-- **Предпросмотр:** таблица заранее показывает текущее и новое значение для каждого файла, статус и итоговый счётчик.
-- **Пакетная работа:** перетаскивание файлов и папок в окно, выбор файлов или папки, при необходимости — рекурсивный обход подпапок.
-- **Естественная сортировка:** `Глава 2` идёт раньше `Глава 10`; порядок строк можно менять кнопками «Вверх» / «Вниз».
-- **Защита от повторного добавления префикса:** файлы, где значение уже начинается с префикса, можно пропускать.
-- **Безопасное переименование:** недопустимые в Windows символы заменяются на `_`, зарезервированные имена (`CON`, `PRN`, `AUX`, `NUL`, `COM1`…`COM9`, `LPT1`…`LPT9`) получают `_` в начало, лишние точки и пробелы в конце убираются, пустые заголовки пропускаются. При совпадении имён добавляется суффикс ` (2)`, ` (3)` и т. д. Переименование выполняется в два этапа, поэтому корректно работает, даже когда файлы меняются именами по кругу (`x → y`, `y → x`).
-- **Аккуратная работа с тегами:** поддерживаются ID3v2.2, ID3v2.3 и ID3v2.4 (UTF-16, UTF-8, CP1251), остальные кадры тега и встроенная обложка сохраняются, меняется только заголовок.
-- **Резервные копии:** при изменении тегов можно сохранять рядом копии `.bak`.
-- **Без внешних зависимостей:** один исполняемый файл, сборка встроенным компилятором C# из .NET Framework 4.x.
+- **Two directions**
+  - **Write to MP3 title** — change the ID3 title (`TIT2`) using the file name or an ordinal number;
+  - **Rename files from title** — rename MP3 files using the title tag or an ordinal number.
+- **Prefix source:** file name / title tag or ordinal number (`01`, `02`, … with a configurable starting number and number of digits).
+- **Prepend or replace:** prepend a prefix through a configurable separator, or fully replace the title or file name.
+- **Live preview:** the table shows the current and new value for every file, the status, and a summary counter before anything is changed.
+- **Batch processing:** drag and drop files or folders into the window, choose files or a folder, optionally scan subfolders recursively.
+- **Natural sorting:** `Chapter 2` comes before `Chapter 10`; the order of rows can be changed with the Up / Down buttons.
+- **Idempotency guard:** files whose value already starts with the prefix can be skipped.
+- **Safe renaming:** characters invalid in Windows are replaced with `_`, reserved names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`…`COM9`, `LPT1`…`LPT9`) get a leading `_`, trailing dots and spaces are removed, and empty titles are skipped. Name collisions get a ` (2)`, ` (3)`, etc. suffix. Renaming is performed in two phases, so cyclic swaps (`x → y`, `y → x`) work correctly.
+- **Careful tag handling:** supports ID3v2.2, ID3v2.3, and ID3v2.4 (UTF-16, UTF-8, CP1251); all other tag frames and embedded cover art are preserved and only the title is changed.
+- **Backups:** optional `.bak` copies next to each file when modifying tags.
+- **No external dependencies:** one executable, built with the C# compiler included in .NET Framework 4.x.
 
-![Режим «переименовать файлы по заголовку»](docs/screenshot-files.png)
+![Rename files from title mode](docs/screenshot-files.png)
 
-## Как пользоваться
+## How to use
 
-1. Запустите `Mp3TitleSorter.exe`.
-2. Перетащите MP3-файлы или папки в окно либо нажмите «Добавить файлы…» / «Добавить папку…».
-3. Выберите направление:
-   - **записать в заголовок MP3** — тег заголовка станет начинаться с имени файла или порядкового номера;
-   - **переименовать файлы по заголовку** — файлы получат имена по заголовку из тега или по порядковому номеру.
-4. При необходимости включите «Заменить заголовок полностью» / «Заменить имя файла полностью», измените разделитель, начальный номер, число знаков или включите резервные копии.
-5. Проверьте колонку с новым значением и нажмите «Применить к файлам».
+1. Run `Mp3TitleSorter.exe`.
+2. Drag MP3 files or folders into the window, or click “Добавить файлы…” / “Добавить папку…” ("Add files…" / "Add folder…").
+3. Choose a direction:
+   - **записать в заголовок MP3** ("write to MP3 title") — the title tag will start with the file name or ordinal number;
+   - **переименовать файлы по заголовку** ("rename files from title") — files will receive names based on the tag title or ordinal number.
+4. Optionally enable “Заменить заголовок полностью” / “Заменить имя файла полностью” ("Replace title completely" / "Replace file name completely"), change the separator, starting number, digit count, or enable backups.
+5. Check the new-value column and click “Применить к файлам” ("Apply to files").
 
-### Примеры
+The interface is in Russian; the screenshots show the actual UI.
 
-| Задача | Настройки | Результат |
+### Examples
+
+| Task | Settings | Result |
 | --- | --- | --- |
-| Упорядочить главы по имени файла | В заголовок MP3 → имя файла → дописывать | `Глава 1.mp3` с заголовком «Начало» → заголовок `Глава 1 - Начало` |
-| Полностью заменить заголовок именем файла | В заголовок MP3 → имя файла → заменить полностью | `01.mp3` с любым заголовком → заголовок `01` |
-| Пронумеровать заголовки | В заголовок MP3 → порядковый номер → 1, 2 знака | заголовки `01 - …`, `02 - …`, `03 - …` |
-| Разложить файлы по названиям глав | Переименовать файлы → заголовок из тега → заменить полностью | `track01.mp3` с заголовком «Глава 1. Начало» → `Глава 1. Начало.mp3` |
-| Добавить номер к именам файлов | Переименовать файлы → порядковый номер → дописывать | `aaa.mp3` → `01 - aaa.mp3` |
+| Order chapters by file name | Write to MP3 title → file name → prepend | `Глава 1.mp3` with title “Начало” → title `Глава 1 - Начало` |
+| Replace the title with the file name completely | Write to MP3 title → file name → replace completely | `01.mp3` with any title → title `01` |
+| Number the titles | Write to MP3 title → ordinal number → start 1, 2 digits | titles `01 - …`, `02 - …`, `03 - …` |
+| Name files after chapters | Rename files from title → title tag → replace completely | `track01.mp3` with title “Глава 1. Начало” → `Глава 1. Начало.mp3` |
+| Add a number to file names | Rename files from title → ordinal number → prepend | `aaa.mp3` → `01 - aaa.mp3` |
 
-## Ограничения и детали
+## Limitations and details
 
-- Обрабатываются только файлы с расширением `.mp3` (регистр не важен). Остальные файлы пропускаются.
-- При изменении тега обновляется кадр `TIT2` в ID3v2. Остальные кадры ID3v2 и обложка сохраняются без изменений. Тег ID3v1 не изменяется: для плееров он имеет меньший приоритет, чем ID3v2.
-- Сжатые или зашифрованные кадры `TIT2` (редкий случай) не декодируются и отображаются как пустой заголовок.
-- При переименовании содержимое MP3 и теги не меняются. Итоговая длина полного пути ограничивается 259 символами, слишком длинные имена аккуратно укорачиваются.
-- Занятые другими программами или защищённые от записи файлы не изменяются; утилита показывает ошибку по каждому такому файлу и продолжает обработку остальных.
-- Для работы нужен Windows 10/11 с .NET Framework 4.8 (входит в состав системы). Установка не требуется.
+- Only files with the `.mp3` extension are processed (case-insensitive). Other files are skipped.
+- When editing a tag, only the `TIT2` frame of ID3v2 is updated. Other ID3v2 frames and cover art are preserved unchanged. The ID3v1 tag is not modified: players prioritize ID3v2 over ID3v1.
+- Compressed or encrypted `TIT2` frames (rare) are not decoded and are displayed as an empty title.
+- Renaming does not change MP3 contents or tags. The resulting full path is limited to 259 characters; overly long names are shortened gracefully.
+- Files locked by other programs or marked read-only are left untouched; the utility reports an error for each such file and continues processing the rest.
+- Requires Windows 10/11 with .NET Framework 4.8 (included with the OS). No installation required.
 
-## Сборка
+## Build
 
-Требуется Windows с компилятором C# из .NET Framework 4.x (`csc.exe`). Дополнительные пакеты не нужны.
+Requires Windows with the C# compiler from .NET Framework 4.x (`csc.exe`). No additional packages are needed.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-Готовый файл появится в `dist\Mp3TitleSorter.exe`.
+The resulting executable is written to `dist\Mp3TitleSorter.exe`.
 
-Сборка также настроена в GitHub Actions (`.github/workflows/build.yml`): при push и pull request создаётся артефакт `Mp3TitleSorter-windows`, а при push тега вида `v*` исполняемый файл прикрепляется к GitHub Release.
+A GitHub Actions build is configured in `.github/workflows/build.yml`: pushes and pull requests produce the `Mp3TitleSorter-windows` artifact, and pushing a tag matching `v*` attaches the executable to a GitHub Release.
 
 ```powershell
 git tag v2.0.0
 git push origin v2.0.0
 ```
 
-## Структура проекта
+## Project structure
 
 ```text
 Mp3TitleSorter/
-├─ .github/workflows/build.yml   # CI-сборка и релиз по тегу
-├─ docs/                         # скриншоты для README
-├─ src/Mp3TitleSorter.cs         # исходный код (WinForms + ID3v2)
-├─ build.ps1                     # сборка через встроенный csc.exe
+├─ .github/workflows/build.yml   # CI build and tag-based release
+├─ docs/                         # screenshots for the README
+├─ src/Mp3TitleSorter.cs         # source code (WinForms + ID3v2)
+├─ build.ps1                     # build via the built-in csc.exe
 ├─ .gitignore
 ├─ LICENSE                       # MIT
-└─ README.md
+├─ README.md                     # English documentation (primary)
+└─ README.ru.md                  # Russian documentation
 ```
 
-## Лицензия
+## License
 
 [MIT](LICENSE) © 2026 MP3 Title Sorter contributors
-
----
-
-## English summary
-
-MP3 Title Sorter is a small Windows GUI utility that fixes mismatches between MP3 title tags and file names. It can prepend a file name or sequence number to the ID3 title, fully replace the title, or rename files from their title tags/sequence numbers. It includes a live preview, drag-and-drop, natural sorting, safe Windows file-name sanitising, collision handling, two-phase renaming, optional `.bak` backups, and preserves all other ID3v2 frames including cover art. No external dependencies; built with the built-in .NET Framework C# compiler.
