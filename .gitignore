@@ -1,0 +1,26 @@
+# Build output
+dist/
+bin/
+obj/
+*.exe
+*.pdb
+*.pdb.mdb
+
+# IDE and local files
+.vs/
+*.user
+*.suo
+*.DotSettings.user
+.idea/
+
+# Local test artifacts
+*.mp3
+*.bak
+*.mts-tmp
+codex-*.png
+test-results/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
